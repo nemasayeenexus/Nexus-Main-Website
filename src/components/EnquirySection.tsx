@@ -4,9 +4,9 @@ export default function EnquirySection() {
   return (
     <section
       id="enquiry"
-      className="scroll-mt-24 py-14 lg:py-20 bg-primary-container text-on-primary-container"
+      className="scroll-mt-24 py-16 lg:py-24 bg-primary-container text-on-primary-container"
     >
-      <div className="max-w-[1280px] mx-auto px-5 sm:px-7 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:p-8 lg:p-10 items-start">
+      <div className="max-w-[1280px] mx-auto px-5 sm:px-7 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
         <div className="lg:col-span-5 flex flex-col gap-4">
           <p className="font-label text-label-sm font-bold text-primary">
             Get started

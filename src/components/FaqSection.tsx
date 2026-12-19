@@ -25,12 +25,14 @@ export default function FaqSection() {
   return (
     <section
       id="faqs"
-      className="scroll-mt-24 border-t border-outline py-14 lg:py-20"
+      className="scroll-mt-24 border-t border-outline py-16 lg:py-24"
     >
-      <div className="max-w-[1280px] mx-auto px-5 sm:px-7 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-8">
-        <h2 className="lg:col-span-5 font-headline text-headline-lg font-bold">
-          Questions before we talk?
-        </h2>
+      <div className="max-w-[1280px] mx-auto px-5 sm:px-7 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        <div className="lg:col-span-5 lg:pt-2">
+          <h2 className="font-headline text-headline-lg font-bold text-on-background max-w-[14ch] mx-auto lg:mx-0">
+            Questions before we talk?
+          </h2>
+        </div>
         <div className="lg:col-span-7">
           {FAQS.map((faq) => (
             <details key={faq.question}>
