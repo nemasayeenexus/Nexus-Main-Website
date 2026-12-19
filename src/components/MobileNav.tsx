@@ -136,7 +136,7 @@ export default function MobileNav({ navLinks }: MobileNavProps) {
         aria-controls="mobile-menu"
         aria-expanded={isOpen}
         onClick={openMenu}
-        className="lg:hidden min-h-[44px] px-4 rounded border border-outline font-bold"
+        className="secondary-btn lg:hidden min-h-[44px] px-4 rounded border border-outline font-bold"
       >
         Menu
       </button>
@@ -154,7 +154,7 @@ export default function MobileNav({ navLinks }: MobileNavProps) {
             type="button"
             data-close-dialog
             onClick={closeMenu}
-            className="min-h-[44px] px-4 rounded border border-outline"
+            className="secondary-btn min-h-[44px] px-4 rounded border border-outline"
           >
             Close
           </button>

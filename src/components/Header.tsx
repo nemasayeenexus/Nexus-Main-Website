@@ -37,14 +37,14 @@ export default function Header() {
             <a
               key={link.href}
               href={link.href}
-              className="nav-link font-label text-label-lg font-bold text-on-surface hover:text-primary transition-colors"
+              className="nav-link font-label text-label-lg font-bold text-on-surface"
             >
               {link.label}
             </a>
           ))}
         </nav>
 
-        <EnquiryTriggerButton className="primary-cta hidden lg:inline-flex items-center justify-center min-h-[48px] px-6 py-3 rounded-md bg-primary text-on-primary font-label text-label-lg font-bold hover:bg-primary-hover transition-colors shrink-0">
+        <EnquiryTriggerButton className="primary-cta hidden lg:inline-flex items-center justify-center min-h-[48px] px-6 py-3 rounded-md bg-primary text-on-primary font-label text-label-lg font-bold shrink-0">
           <span>Request a strategy call</span>
         </EnquiryTriggerButton>
 

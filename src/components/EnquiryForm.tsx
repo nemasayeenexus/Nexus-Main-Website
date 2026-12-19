@@ -396,14 +396,14 @@ export default function EnquiryForm({
             type="button"
             data-close-dialog
             onClick={onCancel}
-            className="inline-flex items-center justify-center min-h-[48px] px-5 py-3 rounded-md border border-outline font-label text-label-lg font-bold text-on-surface hover:bg-background transition-colors"
+            className="secondary-btn inline-flex items-center justify-center min-h-[48px] px-5 py-3 rounded-md border border-outline font-label text-label-lg font-bold text-on-surface"
           >
             Cancel
           </button>
           <button
             type="submit"
             disabled={isSubmitting}
-            className="primary-cta inline-flex items-center justify-center w-full sm:w-auto min-h-[48px] px-8 py-3 rounded-md bg-primary text-on-primary font-label text-label-lg font-bold hover:bg-primary-hover transition-colors"
+            className="primary-cta inline-flex items-center justify-center w-full sm:w-auto min-h-[48px] px-8 py-3 rounded-md bg-primary text-on-primary font-label text-label-lg font-bold"
           >
             Check demo enquiry
           </button>
@@ -413,7 +413,7 @@ export default function EnquiryForm({
           <button
             type="submit"
             disabled={isSubmitting}
-            className="primary-cta inline-flex items-center justify-center w-full sm:w-auto min-h-[48px] px-8 py-3 rounded-md bg-primary text-on-primary font-label text-label-lg font-bold hover:bg-primary-hover transition-colors"
+            className="primary-cta inline-flex items-center justify-center w-full sm:w-auto min-h-[48px] px-8 py-3 rounded-md bg-primary text-on-primary font-label text-label-lg font-bold"
           >
             Check demo enquiry
           </button>

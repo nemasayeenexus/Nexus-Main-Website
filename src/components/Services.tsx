@@ -49,7 +49,7 @@ export default function Services() {
               </p>
               <EnquiryTriggerButton
                 service="Performance Marketing"
-                className="service-cta inline-flex items-center gap-2 font-label text-label-lg font-bold text-primary hover:text-primary-hover w-fit transition-colors"
+                className="service-cta inline-flex items-center gap-2 font-label text-label-lg font-bold text-primary w-fit"
               >
                 <span>Discuss paid campaigns</span>
                 <span className="ui-icon text-title-md" aria-hidden="true">
@@ -71,7 +71,7 @@ export default function Services() {
               </p>
               <EnquiryTriggerButton
                 service="Ad Creative & Content"
-                className="service-cta inline-flex items-center gap-2 font-label text-label-lg font-bold text-primary hover:text-primary-hover w-fit transition-colors"
+                className="service-cta inline-flex items-center gap-2 font-label text-label-lg font-bold text-primary w-fit"
               >
                 <span>Discuss ad creative</span>
                 <span className="ui-icon text-title-md" aria-hidden="true">
@@ -118,7 +118,7 @@ export default function Services() {
               </p>
               <EnquiryTriggerButton
                 service="Video Production & Editing"
-                className="service-cta inline-flex items-center gap-2 font-label text-label-lg font-bold text-primary hover:text-primary-hover w-fit transition-colors"
+                className="service-cta inline-flex items-center gap-2 font-label text-label-lg font-bold text-primary w-fit"
               >
                 <span>Discuss video production</span>
                 <span className="ui-icon text-title-md" aria-hidden="true">

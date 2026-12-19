@@ -19,12 +19,12 @@ export default function Hero() {
             are planned together—so every click lands on a clear next step.
           </p>
           <div className="hero-actions flex flex-wrap items-center gap-3 pt-2">
-            <EnquiryTriggerButton className="primary-cta inline-flex items-center justify-center min-h-[48px] px-6 py-3 rounded-md bg-primary text-on-primary font-label text-label-lg font-bold hover:bg-primary-hover transition-colors">
+            <EnquiryTriggerButton className="primary-cta inline-flex items-center justify-center min-h-[48px] px-6 py-3 rounded-md bg-primary text-on-primary font-label text-label-lg font-bold">
               <span>Request a strategy call</span>
             </EnquiryTriggerButton>
             <a
               href="#services"
-              className="inline-flex items-center gap-2 min-h-[48px] px-3 py-2 rounded font-label text-label-lg font-bold text-on-background hover:text-primary transition-colors"
+              className="hero-explore-link inline-flex items-center gap-2 min-h-[48px] px-3 py-2 rounded font-label text-label-lg font-bold text-on-background"
             >
               <span>Explore services</span>
               <span className="ui-icon text-title-md" aria-hidden="true">

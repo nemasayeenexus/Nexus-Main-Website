@@ -148,7 +148,7 @@ export default function EnquiryProvider({ children }: { children: ReactNode }) {
               data-close-dialog
               onClick={closeEnquiry}
               aria-label="Close strategy call form"
-              className="inline-flex items-center justify-center w-11 h-11 rounded-md border border-outline text-on-surface hover:bg-background transition-colors shrink-0"
+              className="secondary-btn inline-flex items-center justify-center w-11 h-11 rounded-md border border-outline text-on-surface shrink-0"
             >
               <span className="ui-icon text-title-md" aria-hidden="true">
                 ×

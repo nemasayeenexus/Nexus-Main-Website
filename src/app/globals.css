@@ -422,29 +422,174 @@ button:disabled {
   details[open] > p {
     animation: nexus-surface-in 220ms ease-out both;
   }
-
-  button[data-open-enquiry],
-  button[type="submit"],
-  .hero-actions > a {
-    transition:
-      background-color 160ms ease,
-      color 160ms ease,
-      translate 160ms ease;
-  }
-
-  button[data-open-enquiry]:active,
-  button[type="submit"]:active {
-    translate: 0 1px;
-  }
 }
 
-@media (prefers-reduced-motion: no-preference) and (hover: hover) {
-  .hero-actions button:hover {
+/* Subtle hover, focus-visible, and press interaction styles */
+.primary-cta {
+  transition:
+    background-color 180ms ease-out,
+    box-shadow 180ms ease-out,
+    translate 180ms ease-out;
+}
+
+.primary-cta:active:not(:disabled) {
+  translate: 0 1px;
+  box-shadow: 0 4px 10px -6px rgb(20 29 50 / 0.28);
+}
+
+.secondary-btn {
+  transition:
+    background-color 180ms ease-out,
+    border-color 180ms ease-out;
+}
+
+.nav-link,
+footer a:not([aria-label]) {
+  position: relative;
+  transition: color 180ms ease-out;
+}
+
+.nav-link::after,
+footer a:not([aria-label])::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 2px;
+  border-radius: 9999px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 180ms ease-out;
+}
+
+.nav-link:focus-visible {
+  color: #2148cf;
+}
+
+footer a:not([aria-label]):focus-visible {
+  color: #b2c4ff;
+}
+
+.nav-link:focus-visible::after,
+footer a:not([aria-label]):focus-visible::after {
+  transform: scaleX(1);
+}
+
+.hero-explore-link,
+.service-cta {
+  transition: color 180ms ease-out;
+}
+
+.hero-explore-link .ui-icon,
+.service-cta .ui-icon {
+  transition: translate 180ms ease-out;
+}
+
+.hero-explore-link:focus-visible {
+  color: #2148cf;
+}
+
+.service-cta:focus-visible {
+  color: #1939aa;
+}
+
+.hero-explore-link:focus-visible .ui-icon,
+.service-cta:focus-visible .ui-icon {
+  translate: 3px 0;
+}
+
+.service-photo-img {
+  transition: transform 300ms ease-out;
+}
+
+.service-card:has(.service-cta:focus-visible) .service-photo-img {
+  transform: scale(1.025);
+}
+
+#faqs summary {
+  margin-inline: -0.5rem;
+  padding-inline: 0.5rem;
+  border-radius: 8px;
+  transition: background-color 180ms ease-out;
+}
+
+#faqs summary:focus-visible {
+  background-color: rgb(33 72 207 / 0.06);
+}
+
+[data-enquiry-form] :is(input, select, textarea) {
+  transition: border-color 180ms ease-out;
+}
+
+[data-enquiry-form] :is(input, select, textarea):focus-visible:not([aria-invalid="true"]) {
+  border-color: #2148cf;
+}
+
+[data-enquiry-form] :is(input, select, textarea)[aria-invalid="true"] {
+  border-color: #a61f35;
+}
+
+[data-enquiry-form] :is(input, select, textarea):disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .primary-cta:hover:not(:disabled) {
+    background-color: #1939aa;
+    box-shadow: 0 10px 20px -10px rgb(20 29 50 / 0.36);
     translate: 0 -2px;
   }
 
-  .hero-actions a:hover {
-    translate: 2px 0;
+  .primary-cta:hover:active:not(:disabled) {
+    translate: 0 1px;
+    box-shadow: 0 4px 10px -6px rgb(20 29 50 / 0.28);
+  }
+
+  .secondary-btn:hover:not(:disabled) {
+    background-color: #f7f4ee;
+    border-color: #8f9bb0;
+  }
+
+  .nav-link:hover {
+    color: #2148cf;
+  }
+
+  footer a:not([aria-label]):hover {
+    color: #b2c4ff;
+  }
+
+  .nav-link:hover::after,
+  footer a:not([aria-label]):hover::after {
+    transform: scaleX(1);
+  }
+
+  .hero-explore-link:hover {
+    color: #2148cf;
+  }
+
+  .service-cta:hover:not(:disabled) {
+    color: #1939aa;
+  }
+
+  .hero-explore-link:hover .ui-icon,
+  .service-cta:hover:not(:disabled) .ui-icon {
+    translate: 3px 0;
+  }
+
+  .service-card:hover .service-photo-img {
+    transform: scale(1.025);
+  }
+
+  #faqs summary:hover {
+    background-color: rgb(33 72 207 / 0.06);
+  }
+
+  [data-enquiry-form]
+    :is(input, select, textarea):hover:not(:disabled):not([aria-invalid="true"]):not(:focus-visible) {
+    border-color: #8f9bb0;
   }
 }
 
@@ -498,5 +643,20 @@ button:disabled {
   *::after {
     transition: none !important;
     animation: none !important;
+  }
+
+  .primary-cta:hover:not(:disabled),
+  .primary-cta:active:not(:disabled),
+  .primary-cta:hover:active:not(:disabled),
+  .hero-explore-link:hover .ui-icon,
+  .hero-explore-link:focus-visible .ui-icon,
+  .service-cta:hover:not(:disabled) .ui-icon,
+  .service-cta:focus-visible .ui-icon {
+    translate: 0 0;
+  }
+
+  .service-card:hover .service-photo-img,
+  .service-card:has(.service-cta:focus-visible) .service-photo-img {
+    transform: none;
   }
 }

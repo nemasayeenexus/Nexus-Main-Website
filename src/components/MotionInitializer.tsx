@@ -24,6 +24,15 @@ export default function MotionInitializer() {
 
     const focusCleanups: Array<() => void> = [];
     const trackedElements = new Set<HTMLElement>();
+    let scrollRafId: number | null = null;
+    let scrollListenerAttached = false;
+
+    const detachScrollListenerIfDone = () => {
+      if (scrollListenerAttached && trackedElements.size === 0) {
+        window.removeEventListener("scroll", scheduleSweep);
+        scrollListenerAttached = false;
+      }
+    };
 
     const reveal = (target: HTMLElement) => {
       observer.unobserve(target);
@@ -32,12 +41,14 @@ export default function MotionInitializer() {
       if (!target.contains(document.activeElement)) {
         target.classList.add("motion-enter");
       }
+      detachScrollListenerIfDone();
     };
 
     const reachTarget = (target: HTMLElement) => {
       observer.unobserve(target);
       trackedElements.delete(target);
       target.classList.remove("motion-waiting", "motion-enter");
+      detachScrollListenerIfDone();
     };
 
     const observer = new IntersectionObserver(
@@ -56,6 +67,7 @@ export default function MotionInitializer() {
     );
 
     const sweepVisibleOrPassed = () => {
+      scrollRafId = null;
       if (trackedElements.size === 0) return;
       const thresholdY = window.innerHeight * 0.94;
       for (const target of Array.from(trackedElements)) {
@@ -67,6 +79,11 @@ export default function MotionInitializer() {
         }
       }
     };
+
+    function scheduleSweep() {
+      if (scrollRafId !== null || trackedElements.size === 0) return;
+      scrollRafId = window.requestAnimationFrame(sweepVisibleOrPassed);
+    }
 
     for (const [selector, step] of MOTION_GROUPS) {
       let previousParent: HTMLElement | null = null;
@@ -101,22 +118,29 @@ export default function MotionInitializer() {
       }
     }
 
-    const handleHashOrHistory = () => {
-      requestAnimationFrame(sweepVisibleOrPassed);
-    };
+    if (trackedElements.size > 0) {
+      window.addEventListener("scroll", scheduleSweep, { passive: true });
+      scrollListenerAttached = true;
+    }
 
-    window.addEventListener("hashchange", handleHashOrHistory);
-    window.addEventListener("pageshow", handleHashOrHistory);
-    window.addEventListener("popstate", handleHashOrHistory);
+    window.addEventListener("hashchange", scheduleSweep);
+    window.addEventListener("pageshow", scheduleSweep);
+    window.addEventListener("popstate", scheduleSweep);
 
     return () => {
       observer.disconnect();
+      if (scrollRafId !== null) {
+        window.cancelAnimationFrame(scrollRafId);
+      }
+      if (scrollListenerAttached) {
+        window.removeEventListener("scroll", scheduleSweep);
+      }
       for (const cleanup of focusCleanups) {
         cleanup();
       }
-      window.removeEventListener("hashchange", handleHashOrHistory);
-      window.removeEventListener("pageshow", handleHashOrHistory);
-      window.removeEventListener("popstate", handleHashOrHistory);
+      window.removeEventListener("hashchange", scheduleSweep);
+      window.removeEventListener("pageshow", scheduleSweep);
+      window.removeEventListener("popstate", scheduleSweep);
     };
   }, []);
 
