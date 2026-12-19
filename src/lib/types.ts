@@ -1,0 +1,47 @@
+export const SERVICE_OPTIONS = [
+  "Performance Marketing",
+  "Ad Creative & Content",
+  "Video Production & Editing",
+  "Full-funnel campaign",
+  "Help me choose",
+] as const;
+
+export type ServiceOption = (typeof SERVICE_OPTIONS)[number];
+
+export const TIMELINE_OPTIONS = [
+  "Immediately",
+  "Within 30 days",
+  "Next quarter",
+  "Just exploring options",
+] as const;
+
+export type TimelineOption = (typeof TIMELINE_OPTIONS)[number];
+
+export interface EnquiryFormValues {
+  fullName: string;
+  email: string;
+  phone: string;
+  company: string;
+  website: string;
+  service: string;
+  budget: string;
+  timeline: string;
+  notes: string;
+}
+
+export type EnquiryFieldName = keyof EnquiryFormValues;
+
+export type EnquiryFieldErrors = Partial<Record<EnquiryFieldName, string>>;
+
+export interface EnquiryValidationResult {
+  valid: boolean;
+  trimmed: EnquiryFormValues;
+  errors: EnquiryFieldErrors;
+  firstInvalidField?: EnquiryFieldName;
+}
+
+export interface EnquirySubmissionResult {
+  mode: "demo";
+  ok: boolean;
+  message: string;
+}
