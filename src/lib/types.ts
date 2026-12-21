@@ -40,8 +40,22 @@ export interface EnquiryValidationResult {
   firstInvalidField?: EnquiryFieldName;
 }
 
+export type EnquirySubmissionErrorCode =
+  | "VALIDATION_ERROR"
+  | "IDENTITY_CONFLICT"
+  | "SERVICE_UNAVAILABLE"
+  | "UNAUTHORIZED"
+  | "TIMEOUT"
+  | "NETWORK_ERROR"
+  | "MALFORMED_RESPONSE"
+  | "UNKNOWN_ERROR";
+
 export interface EnquirySubmissionResult {
-  mode: "demo";
+  mode: "live";
   ok: boolean;
   message: string;
+  code?: EnquirySubmissionErrorCode;
+  fieldErrors?: EnquiryFieldErrors;
+  enquiryId?: string;
+  userStatus?: "new" | "existing";
 }

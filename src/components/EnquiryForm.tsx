@@ -8,7 +8,7 @@ import {
   type FormEvent,
   type Ref,
 } from "react";
-import { submitDemoEnquiry } from "@/lib/enquiry";
+import { submitEnquiry } from "@/lib/enquiry";
 import {
   SERVICE_OPTIONS,
   TIMELINE_OPTIONS,
@@ -16,7 +16,12 @@ import {
   type EnquiryFieldName,
   type EnquiryFormValues,
 } from "@/lib/types";
-import { FIELD_LIMITS, validateEnquiryForm, validateField } from "@/lib/validation";
+import {
+  FIELD_LIMITS,
+  FIELD_ORDER,
+  validateEnquiryForm,
+  validateField,
+} from "@/lib/validation";
 
 export interface EnquiryFormHandle {
   selectService: (service: string) => void;
@@ -115,15 +120,45 @@ export default function EnquiryForm({
 
     isSubmittingRef.current = true;
     setIsSubmitting(true);
+    setStatus(null);
+    let focusField: EnquiryFieldName | undefined;
     try {
-      const result = await submitDemoEnquiry(validation.trimmed);
+      const result = await submitEnquiry(validation.trimmed);
+
+      if (result.ok) {
+        setValues(INITIAL_VALUES);
+        setErrors({});
+        setStatus({
+          text: result.message,
+          isError: false,
+        });
+        return;
+      }
+
+      if (result.fieldErrors) {
+        setErrors(result.fieldErrors);
+        focusField = FIELD_ORDER.find((fieldName) =>
+          Boolean(result.fieldErrors?.[fieldName])
+        );
+      }
+
       setStatus({
         text: result.message,
-        isError: !result.ok,
+        isError: true,
       });
     } finally {
       isSubmittingRef.current = false;
       setIsSubmitting(false);
+    }
+
+    if (focusField) {
+      const targetFieldName = focusField;
+      window.requestAnimationFrame(() => {
+        const target = formRef.current?.elements.namedItem(targetFieldName);
+        if (target instanceof HTMLElement) {
+          target.focus();
+        }
+      });
     }
   };
 
@@ -152,12 +187,9 @@ export default function EnquiryForm({
       data-enquiry-form
       className={formClass}
       onSubmit={handleSubmit}
+      aria-busy={isSubmitting}
       noValidate
     >
-      <p className="demo-note font-body text-body-sm">
-        Prototype form. Information is neither sent nor saved.
-      </p>
-
       <div hidden>
         <label>
           Leave this field blank{" "}
@@ -405,7 +437,7 @@ export default function EnquiryForm({
             disabled={isSubmitting}
             className="primary-cta inline-flex items-center justify-center w-full sm:w-auto min-h-[48px] px-8 py-3 rounded-md bg-primary text-on-primary font-label text-label-lg font-bold"
           >
-            Check demo enquiry
+            {isSubmitting ? "Sending request..." : "Request a strategy call"}
           </button>
         </div>
       ) : (
@@ -415,7 +447,7 @@ export default function EnquiryForm({
             disabled={isSubmitting}
             className="primary-cta inline-flex items-center justify-center w-full sm:w-auto min-h-[48px] px-8 py-3 rounded-md bg-primary text-on-primary font-label text-label-lg font-bold"
           >
-            Check demo enquiry
+            {isSubmitting ? "Sending request..." : "Request a strategy call"}
           </button>
         </div>
       )}
